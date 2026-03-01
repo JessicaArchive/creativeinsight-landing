@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CreativeInsight AI - 광고 성과를 AI로 분석하세요</title>
+  <meta name="description" content="Meta, Google 광고 캠페인을 AI가 실시간 분석하고 최적화 인사이트를 제공합니다.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #4F46E5;
+      --primary-dark: #4338CA;
+      --primary-light: #EEF2FF;
+      --gray-50: #F9FAFB;
+      --gray-100: #F3F4F6;
+      --gray-200: #E5E7EB;
+      --gray-500: #6B7280;
+      --gray-700: #374151;
+      --gray-900: #111827;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--gray-900);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gray-200);
+      z-index: 100;
+      padding: 0 24px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--gray-900); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray-700);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 8px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--primary-dark) !important; }
+
+    /* Hero */
+    .hero {
+      padding: 140px 24px 80px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--primary-light) 0%, #fff 100%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      border: 1px solid rgba(79, 70, 229, 0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--primary), #7C3AED);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--gray-500);
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.5);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--gray-700);
+      border: 1px solid var(--gray-200);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-image {
+      max-width: 900px;
+      margin: 60px auto 0;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+
+    .hero-image .dashboard-mock {
+      padding: 24px;
+      background: var(--gray-50);
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .dash-header h3 {
+      font-size: 16px;
+      color: var(--gray-700);
+    }
+
+    .dash-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dash-tab {
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      background: var(--gray-200);
+      color: var(--gray-500);
+    }
+
+    .dash-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .dash-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .dash-card {
+      background: #fff;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--gray-200);
+    }
+
+    .dash-card .label {
+      font-size: 11px;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .dash-card .value {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .dash-card .change {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .change.up { color: #059669; }
+    .change.down { color: #DC2626; }
+
+    .dash-chart {
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--gray-200);
+      padding: 20px;
+      height: 180px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .bar {
+      flex: 1;
+      background: var(--primary);
+      border-radius: 4px 4px 0 0;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .bar:hover { opacity: 1; }
+
+    /* Features */
+    .features {
+      padding: 100px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--gray-500);
+      max-width: 600px;
+      margin: 0 auto 60px;
+      font-size: 16px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid var(--gray-200);
+      transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 30px rgba(79, 70, 229, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--primary-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--gray-500);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      padding: 100px 24px;
+      background: var(--gray-50);
+    }
+
+    .steps {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .step h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      color: var(--gray-500);
+      font-size: 15px;
+    }
+
+    /* Pricing */
+    .pricing {
+      padding: 100px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      padding: 36px;
+      border-radius: 16px;
+      border: 1px solid var(--gray-200);
+      text-align: center;
+      position: relative;
+    }
+
+    .pricing-card.popular {
+      border-color: var(--primary);
+      box-shadow: 0 8px 30px rgba(79, 70, 229, 0.12);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pricing-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pricing-card .price {
+      font-size: 40px;
+      font-weight: 800;
+      margin: 16px 0;
+    }
+
+    .pricing-card .price span {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--gray-500);
+    }
+
+    .pricing-card .desc {
+      color: var(--gray-500);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+
+    .pricing-features li {
+      padding: 8px 0;
+      font-size: 14px;
+      color: var(--gray-700);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pricing-features li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 100px 24px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary) 0%, #7C3AED 100%);
+      color: #fff;
+    }
+
+    .cta h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      opacity: 0.85;
+      max-width: 500px;
+      margin: 0 auto 36px;
+      font-size: 16px;
+    }
+
+    .cta .btn {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .cta .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Form */
+    .signup-form {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+    }
+
+    .signup-form input {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .signup-form input::placeholder { color: rgba(255, 255, 255, 0.6); }
+    .signup-form input:focus { border-color: #fff; }
+
+    /* Footer */
+    footer {
+      padding: 48px 24px;
+      background: var(--gray-900);
+      color: var(--gray-500);
+      text-align: center;
+    }
+
+    footer .logo { color: #fff; }
+    footer .logo span { color: var(--gray-500); }
+
+    footer p {
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    footer .links {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    footer .links a {
+      color: var(--gray-500);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    footer .links a:hover { color: #fff; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .dash-cards { grid-template-columns: repeat(2, 1fr); }
+      .step { flex-direction: column; align-items: center; text-align: center; }
+      .signup-form { flex-direction: column; }
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate {
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .animate-d1 { animation-delay: 0.1s; }
+    .animate-d2 { animation-delay: 0.2s; }
+    .animate-d3 { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">Creative<span>Insight</span></a>
+      <ul class="nav-links">
+        <li><a href="#features">기능</a></li>
+        <li><a href="#how">사용법</a></li>
+        <li><a href="#pricing">요금</a></li>
+        <li><a href="#cta" class="nav-cta">무료 시작</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="animate">
+      <span class="hero-badge">AI 기반 광고 분석 플랫폼</span>
+    </div>
+    <h1 class="animate animate-d1">
+      광고 성과를<br><span class="highlight">AI가 분석</span>합니다
+    </h1>
+    <p class="animate animate-d2">
+      Meta, Google 광고 캠페인 데이터를 실시간으로 분석하고,
+      AI가 최적화 인사이트와 액션 플랜을 자동으로 제안합니다.
+    </p>
+    <div class="hero-buttons animate animate-d3">
+      <a href="#cta" class="btn btn-primary">무료로 시작하기 →</a>
+      <a href="#how" class="btn btn-secondary">어떻게 작동하나요?</a>
+    </div>
+
+    <!-- Dashboard Mock -->
+    <div class="hero-image animate animate-d3">
+      <div class="dashboard-mock">
+        <div class="dash-header">
+          <h3>캠페인 대시보드</h3>
+          <div class="dash-tabs">
+            <span class="dash-tab active">7일</span>
+            <span class="dash-tab">30일</span>
+            <span class="dash-tab">90일</span>
+          </div>
+        </div>
+        <div class="dash-cards">
+          <div class="dash-card">
+            <div class="label">총 지출</div>
+            <div class="value">₩4.2M</div>
+            <div class="change up">↑ 12%</div>
+          </div>
+          <div class="dash-card">
+            <div class="label">ROAS</div>
+            <div class="value">3.8x</div>
+            <div class="change up">↑ 24%</div>
+          </div>
+          <div class="dash-card">
+            <div class="label">전환수</div>
+            <div class="value">1,247</div>
+            <div class="change up">↑ 18%</div>
+          </div>
+          <div class="dash-card">
+            <div class="label">CPA</div>
+            <div class="value">₩3,367</div>
+            <div class="change down">↓ 8%</div>
+          </div>
+        </div>
+        <div class="dash-chart" id="chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">AI가 광고를 똑똑하게 관리합니다</h2>
+    <p class="section-desc">수동 분석에 들이는 시간을 줄이고, AI 인사이트로 빠르게 의사결정하세요.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>실시간 대시보드</h3>
+        <p>Meta Ads, Google Ads 데이터를 하나의 대시보드에서 실시간으로 확인하세요. 채널별 성과를 한눈에 비교할 수 있습니다.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI 인사이트</h3>
+        <p>캠페인 데이터를 AI가 자동 분석하여 성과 하락 원인과 개선 방안을 자연어로 설명해 드립니다.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>자동 최적화 제안</h3>
+        <p>예산 재배분, 타겟 조정, 소재 교체 등 구체적인 액션 아이템을 AI가 우선순위와 함께 제안합니다.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>예측 분석</h3>
+        <p>과거 데이터 패턴을 학습하여 향후 캠페인 성과와 예산 소진 속도를 예측합니다.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3>이상 탐지 알림</h3>
+        <p>성과 급락, 예산 초과 등 이상 징후를 실시간으로 감지하고 즉시 알려드립니다.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>자동 리포트</h3>
+        <p>일간/주간/월간 성과 리포트를 AI가 자동 생성합니다. 팀과 클라이언트에게 바로 공유하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="how">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">3단계로 시작하세요</h2>
+    <p class="section-desc">복잡한 설정 없이, 광고 계정만 연결하면 바로 사용할 수 있습니다.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div>
+          <h3>광고 계정 연결</h3>
+          <p>Meta Ads, Google Ads 계정을 원클릭으로 연결하세요. OAuth 인증으로 안전하게 데이터를 가져옵니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div>
+          <h3>AI 분석 시작</h3>
+          <p>연결 즉시 AI가 캠페인 데이터를 분석하기 시작합니다. 과거 데이터까지 소급 분석하여 패턴을 파악합니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div>
+          <h3>인사이트 확인 및 적용</h3>
+          <p>AI가 제안하는 최적화 인사이트를 확인하고, 원클릭으로 캠페인에 적용하세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">합리적인 요금제</h2>
+    <p class="section-desc">광고 지출 규모에 맞는 요금제를 선택하세요.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Starter</h3>
+        <p class="desc">소규모 광고주를 위한 플랜</p>
+        <div class="price">₩49,000<span>/월</span></div>
+        <ul class="pricing-features">
+          <li>광고 계정 2개 연결</li>
+          <li>일간 AI 리포트</li>
+          <li>기본 인사이트</li>
+          <li>이메일 지원</li>
+        </ul>
+        <a href="#cta" class="btn btn-secondary" style="width:100%;justify-content:center;">시작하기</a>
+      </div>
+      <div class="pricing-card popular">
+        <span class="popular-badge">인기</span>
+        <h3>Growth</h3>
+        <p class="desc">성장하는 비즈니스를 위한 플랜</p>
+        <div class="price">₩149,000<span>/월</span></div>
+        <ul class="pricing-features">
+          <li>광고 계정 10개 연결</li>
+          <li>실시간 AI 분석</li>
+          <li>자동 최적화 제안</li>
+          <li>예측 분석</li>
+          <li>슬랙 연동</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary" style="width:100%;justify-content:center;">시작하기</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Enterprise</h3>
+        <p class="desc">대규모 광고 운영을 위한 플랜</p>
+        <div class="price">맞춤 견적</div>
+        <ul class="pricing-features">
+          <li>무제한 계정 연결</li>
+          <li>커스텀 AI 모델</li>
+          <li>전담 매니저</li>
+          <li>API 액세스</li>
+          <li>SLA 보장</li>
+        </ul>
+        <a href="#cta" class="btn btn-secondary" style="width:100%;justify-content:center;">문의하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <h2>지금 바로 시작하세요</h2>
+    <p>14일 무료 체험. 신용카드 없이 시작할 수 있습니다.</p>
+    <form class="signup-form" onsubmit="handleSubmit(event)">
+      <input type="email" placeholder="이메일 주소를 입력하세요" required>
+      <button type="submit" class="btn" style="white-space:nowrap;">무료 체험 →</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <a href="#" class="logo">Creative<span>Insight</span></a>
+    <p>&copy; 2026 CreativeInsight AI. All rights reserved.</p>
+    <div class="links">
+      <a href="#">이용약관</a>
+      <a href="#">개인정보처리방침</a>
+      <a href="#">고객센터</a>
+    </div>
+  </footer>
+
+  <script>
+    // Generate chart bars
+    const chart = document.getElementById('chart');
+    const heights = [40, 55, 35, 65, 80, 50, 70, 90, 60, 75, 85, 95, 70, 55, 80, 65, 90, 75, 85, 60, 95, 80, 70, 88, 92, 78, 85, 90];
+    heights.forEach(h => {
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.style.height = h + '%';
+      chart.appendChild(bar);
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.feature-card, .step, .pricing-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'all 0.5s ease';
+      observer.observe(el);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const email = e.target.querySelector('input').value;
+      alert('감사합니다! ' + email + '로 안내 메일을 보내드리겠습니다.');
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>
